@@ -1,6 +1,10 @@
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+
+    // M17 - Kotlin Serialization
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -9,7 +13,6 @@ android {
 
     defaultConfig {
         applicationId = "com.example.shalatku"
-        // 26, same as the course repo (09 template).
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -40,8 +43,10 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+
     // M12 CP1: viewModel() for Compose
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+
     // M13 CP1: collectAsStateWithLifecycle()
     implementation(libs.androidx.lifecycle.runtime.compose)
 
@@ -54,4 +59,12 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)
+
+    implementation("androidx.compose.material:material-icons-core:1.7.8")
+
+    // M17 - Navigation Compose
+    implementation(libs.androidx.navigation.compose)
+
+    // M17 - Kotlin Serialization JSON
+    implementation(libs.kotlinx.serialization.json)
 }

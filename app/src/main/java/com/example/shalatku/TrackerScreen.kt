@@ -1,8 +1,11 @@
+
 package com.example.shalatku
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -27,35 +30,59 @@ fun TrackerScreen(
     doneCount: Int,
     onToggle: (String) -> Unit,
     onClear: () -> Unit,
+    onPrayerClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    LazyColumn(modifier = modifier, contentPadding = PaddingValues(16.dp)) {
+    LazyColumn(
+        modifier = modifier,
+        contentPadding = PaddingValues(16.dp)
+    ) {
         item {
-            Text("Prayer Tracker", style = MaterialTheme.typography.headlineMedium)
+            Text(
+                "Prayer Tracker",
+                style = MaterialTheme.typography.headlineMedium
+            )
             Text(
                 "$doneCount of ${prayers.size} prayers done today",
                 style = MaterialTheme.typography.bodyLarge
             )
+
             // HW12 Part A: the screen only reports the tap. The ViewModel clears the list.
-            OutlinedButton(onClick = onClear) { Text("Clear all") }
+            OutlinedButton(onClick = onClear) {
+                Text("Clear all")
+            }
+
             Spacer(Modifier.height(16.dp))
         }
+
         items(prayers, key = { it.name }) { prayer ->
             val done = prayer.name in donePrayers
+
             Row(
                 // M11: 48dp row, and one TalkBack node that says the name and the done state.
                 modifier = Modifier
+                    .fillMaxWidth()
                     .heightIn(min = 48.dp)
+                    .clickable {
+                        onPrayerClick(prayer.name)
+                    }
                     .semantics(mergeDescendants = true) {
-                        stateDescription = if (done) "Done" else "Not done"
+                        stateDescription =
+                            if (done) "Done" else "Not done"
                     },
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Checkbox(
                     checked = done,
-                    onCheckedChange = { onToggle(prayer.name) }
+                    onCheckedChange = {
+                        onToggle(prayer.name)
+                    }
                 )
-                Text(prayer.name, style = MaterialTheme.typography.titleMedium)
+
+                Text(
+                    prayer.name,
+                    style = MaterialTheme.typography.titleMedium
+                )
             }
         }
     }
@@ -70,7 +97,8 @@ fun TrackerScreenPreview() {
             donePrayers = listOf("Subuh", "Dzuhur"),
             doneCount = 2,
             onToggle = {},
-            onClear = {}
+            onClear = {},
+            onPrayerClick = {}
         )
     }
 }
